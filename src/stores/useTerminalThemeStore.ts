@@ -20,10 +20,14 @@ export {
 
 export type TerminalCursorStyle = "bar" | "block" | "underline";
 
+export type TerminalFontWeight = 300 | 400 | 500;
+
 export interface TerminalFontSettings {
   fontFamily: string;
   fontSize: number;
   lineHeight: number;
+  /** Weight of regular text; bold text is always 700. */
+  fontWeight: TerminalFontWeight;
   cursorStyle: TerminalCursorStyle;
   cursorBlink: boolean;
 }
@@ -32,6 +36,7 @@ export const DEFAULT_TERMINAL_FONT: TerminalFontSettings = {
   fontFamily: TERMINAL_FONT_FAMILIES[0],
   fontSize: 13.5,
   lineHeight: 1.35,
+  fontWeight: 400,
   cursorStyle: "bar",
   cursorBlink: true,
 };
@@ -111,6 +116,11 @@ export const useTerminalThemeStore = create<TerminalThemeState>()(
       version: 2,
       migrate: (persisted, version) =>
         migrateTerminalThemeState(persisted, version) as TerminalThemeState,
+      // Font settings saved by older versions lack the newer fields.
+      merge: (persisted, current) => {
+        const saved = persisted as Partial<TerminalThemeState> | undefined;
+        return { ...current, ...saved, font: { ...current.font, ...saved?.font } };
+      },
     }
   )
 );

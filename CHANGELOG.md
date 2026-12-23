@@ -42,6 +42,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   you to touch the key, and for its PIN when the key requires one. The PIN is
   never saved. AppImage users need the system `libfido2` package.
   (#70, part of #64)
+- **Terminal font weight** — choose Light, Regular or Medium for terminal text
+  in Settings → Terminal & Theme, for example when text looks too thick. (#113)
 - **Model list for AI providers** — the Model Identifier field now has a list
   of the models your provider offers, for OpenAI-compatible services, Anthropic
   and Ollama. Type to filter it, or enter any other model name. (#112)

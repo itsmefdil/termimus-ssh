@@ -1022,6 +1022,7 @@ export function XtermView({ sessionId, hostId, visible, isFocused = true }: Xter
         fontFamily: initialFont.fontFamily,
         fontSize: initialFont.fontSize,
         lineHeight: initialFont.lineHeight,
+        fontWeight: initialFont.fontWeight,
         letterSpacing: 0,
         scrollback: 5000,
         theme: {
