@@ -50,6 +50,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Family now also lists the monospaced fonts installed on your computer, such
   as Nerd Font versions of Source Code Pro or Hack, with a search box. (#109)
 
+- **Terminal animations** — two optional effects in Settings → Terminal &
+  Theme, both off by default: the cursor stretches to its new position when
+  it jumps, and a light sweeps across the selected text when you copy it. They
+  stay off when your system asks for reduced motion. (#110)
+
 ### Changed
 
 - **Deleting a group** now moves its hosts and subgroups up to the parent
