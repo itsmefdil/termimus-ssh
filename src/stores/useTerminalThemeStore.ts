@@ -51,6 +51,8 @@ interface TerminalThemeState {
   font: TerminalFontSettings;
   effects: TerminalEffectSettings;
   highlight: HighlightSettings;
+  /** Draw terminals with WebGL when it is available. */
+  gpuRendering: boolean;
 
   setThemeId: (id: string) => void;
   setFont: (patch: Partial<TerminalFontSettings>) => void;
@@ -59,6 +61,7 @@ interface TerminalThemeState {
     patch: Partial<Omit<HighlightSettings, "disabledBuiltinRules">>
   ) => void;
   setBuiltinRuleEnabled: (qualifiedId: string, enabled: boolean) => void;
+  setGpuRendering: (enabled: boolean) => void;
   resetDefaults: () => void;
   /** Resolved theme object for the current themeId (falls back to default). */
   getTheme: () => TerminalTheme;
@@ -85,6 +88,7 @@ export const useTerminalThemeStore = create<TerminalThemeState>()(
       font: { ...DEFAULT_TERMINAL_FONT },
       effects: { ...DEFAULT_TERMINAL_EFFECTS },
       highlight: defaultHighlightSettings(),
+      gpuRendering: true,
 
       setThemeId: (id) => set({ themeId: id }),
       setFont: (patch) =>
@@ -102,12 +106,14 @@ export const useTerminalThemeStore = create<TerminalThemeState>()(
             },
           };
         }),
+      setGpuRendering: (enabled) => set({ gpuRendering: enabled }),
       resetDefaults: () =>
         set({
           themeId: DEFAULT_TERMINAL_THEME_ID,
           font: { ...DEFAULT_TERMINAL_FONT },
           effects: { ...DEFAULT_TERMINAL_EFFECTS },
           highlight: defaultHighlightSettings(),
+          gpuRendering: true,
         }),
       getTheme: () => getTerminalTheme(get().themeId),
     }),
